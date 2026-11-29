@@ -36,3 +36,4 @@ export * from './DashboardCustomizationMenu';
 export * from './FloatingActionMenu';
 export * from './BlogCard';
 export * from './BillingSidebar';
+export * from './SsoSidebar';

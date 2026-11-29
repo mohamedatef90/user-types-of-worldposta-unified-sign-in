@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation, Outlet, useSearchParams, Link } from 'react-router-dom';
 import { AuthProvider, ThemeProvider, useAuth, AppLayoutContext } from '@/context';
 import type { User, AuthContextType, NavItem, UserGroup, ApplicationCardData } from '@/types';
-import { Navbar, Sidebar, BillingSidebar, Spinner, Breadcrumbs, Footer, Icon, Button, Chatbot, FloatingChatWidget, FeedbackSystem } from '@/components/ui'; 
+import { Navbar, Sidebar, BillingSidebar, SsoSidebar, Spinner, Breadcrumbs, Footer, Icon, Button, Chatbot, FloatingChatWidget, FeedbackSystem } from '@/components/ui'; 
 import { getMockUserById } from '@/data';
 import { getAppLauncherItems } from '@/lib/appLauncher';
 import { PackagesManagementPage } from '@/pages/admin/billing/PackagesManagementPage';
@@ -11,6 +11,7 @@ import { PackageFormPage } from '@/pages/admin/billing/PackageFormPage';
 import { AdminSubscriptionsPage } from '@/pages/admin/billing/AdminSubscriptionsPage';
 import { AdminInvoicesPage } from '@/pages/admin/billing/AdminInvoicesPage';
 import { AdminReportsPage } from '@/pages/admin/billing/AdminReportsPage';
+import { SsoAuthSourcesPage, SsoScimPage, SsoOAuthClientsPage, SsoSamlServiceProvidersPage, SsoLegalHoldsPage } from '@/pages/sso';
 import { 
     LandingPage, 
     LoginPage, 
@@ -140,6 +141,7 @@ const getNavItems = (role: User['role']): NavItem[] => {
         { name: 'Dashboard', path: '/app/admin-dashboard', iconName: 'fas fa-home' },
         { name: 'Admins Management', path: '/app/admin/staff', iconName: 'fas fa-user-tie' },
         { name: 'Customers', path: '/app/admin/users', iconName: 'fas fa-users' },
+        { name: 'SSO', path: '/app/sso', iconName: 'fas fa-shield-halved' },
         { name: 'Billings', path: '/app/billing', iconName: 'fas fa-file-invoice-dollar' },
         { name: 'Support Center', path: '/app/admin/support', iconName: 'fas fa-headset' },
       ];
@@ -148,6 +150,7 @@ const getNavItems = (role: User['role']): NavItem[] => {
         { name: 'Dashboard', path: '/app/admin-dashboard', iconName: 'fas fa-home' },
         { name: 'Admins Management', path: '/app/admin/staff', iconName: 'fas fa-user-tie' },
         { name: 'Customers', path: '/app/admin/users', iconName: 'fas fa-users' },
+        { name: 'SSO', path: '/app/sso', iconName: 'fas fa-shield-halved' },
         { name: 'Billings', path: '/app/billing', iconName: 'fas fa-file-invoice-dollar' },
         { name: 'Support Center', path: '/app/admin/support', iconName: 'fas fa-headset' },
       ];
@@ -178,7 +181,8 @@ const AppLayout: React.FC = () => {
         const isEmailAdmin = location.pathname.startsWith('/app/email-admin-suite');
         const isBilling = location.pathname.startsWith('/app/billing');
         const isPosta = location.pathname.startsWith('/app/posta-gate');
-        const storageKey = isEmailAdmin ? 'emailAdminSidebarCollapsed' : isBilling ? 'billingSidebarCollapsed' : isPosta ? 'postaGateSidebarCollapsed' : 'sidebarCollapsed';
+        const isSso = location.pathname.startsWith('/app/sso');
+        const storageKey = isEmailAdmin ? 'emailAdminSidebarCollapsed' : isBilling ? 'billingSidebarCollapsed' : isPosta ? 'postaGateSidebarCollapsed' : isSso ? 'ssoSidebarCollapsed' : 'sidebarCollapsed';
         return localStorage.getItem(storageKey) === 'true';
     });
     const [isSearchPanelOpen, setSearchPanelOpen] = useState(false);
@@ -186,6 +190,7 @@ const AppLayout: React.FC = () => {
     const isEmailAdminSuite = location.pathname.startsWith('/app/email-admin-suite');
     const isBillingCenter = location.pathname.startsWith('/app/billing');
     const isPostaGate = location.pathname.startsWith('/app/posta-gate');
+    const isSsoCenter = location.pathname.startsWith('/app/sso');
     const isNewDemoUser = user?.email === 'new.user@worldposta.com';
     
     const [isStatusBannerVisible, setStatusBannerVisible] = useState(true);
@@ -247,9 +252,9 @@ const AppLayout: React.FC = () => {
     }, [location, updateBannerStatus]);
 
     useEffect(() => {
-        const storageKey = isEmailAdminSuite ? 'emailAdminSidebarCollapsed' : isBillingCenter ? 'billingSidebarCollapsed' : isPostaGate ? 'postaGateSidebarCollapsed' : 'sidebarCollapsed';
+        const storageKey = isEmailAdminSuite ? 'emailAdminSidebarCollapsed' : isBillingCenter ? 'billingSidebarCollapsed' : isPostaGate ? 'postaGateSidebarCollapsed' : isSsoCenter ? 'ssoSidebarCollapsed' : 'sidebarCollapsed';
         localStorage.setItem(storageKey, String(isDesktopSidebarCollapsed));
-    }, [isDesktopSidebarCollapsed, isEmailAdminSuite, isBillingCenter, isPostaGate]);
+    }, [isDesktopSidebarCollapsed, isEmailAdminSuite, isBillingCenter, isPostaGate, isSsoCenter]);
 
     const viewAsUserId = searchParams.get('viewAsUser');
     const returnToPath = searchParams.get('returnTo');
@@ -311,6 +316,12 @@ const AppLayout: React.FC = () => {
             'blogs-center': 'Blogs Center',
             'manage': 'Manage',
             'orgs-and-domains': 'Orgs And Domains',
+            'sso': 'SSO',
+            'auth-sources': 'Auth Sources',
+            'scim': 'SCIM',
+            'oauth-clients': 'OAuth Clients',
+            'saml-service-providers': 'SAML Service Providers',
+            'legal-holds': 'Legal Holds',
             'migrations': 'Migrations'
         };
         
@@ -442,6 +453,12 @@ const AppLayout: React.FC = () => {
                     <PostaGateSidebar 
                          isCollapsed={isDesktopSidebarCollapsed}
                          isOpen={isMobileSidebarOpen} 
+                         onClose={() => setMobileSidebarOpen(false)}
+                    />
+                ) : isSsoCenter ? (
+                    <SsoSidebar
+                         isCollapsed={isDesktopSidebarCollapsed}
+                         isOpen={isMobileSidebarOpen}
                          onClose={() => setMobileSidebarOpen(false)}
                     />
                 ) : (
@@ -588,6 +605,16 @@ const AppRoutes: React.FC = () => {
                         <Route path="users/add" element={<AddCustomerPage />} />
                         <Route path="support" element={<SupportPage />} />
                         <Route path="support/create" element={<CreateTicketPage />} />
+                    </Route>
+
+                    {/* Admin › SSO: identity settings (UX prototype, mock data) */}
+                    <Route path="sso" element={<ProtectedRoute user={user} isAuthenticated={isAuthenticated} isLoading={isLoading} allowedRoles={['admin', 'super_admin']} />}>
+                        <Route index element={<Navigate to="auth-sources" replace />} />
+                        <Route path="auth-sources" element={<SsoAuthSourcesPage />} />
+                        <Route path="scim" element={<SsoScimPage />} />
+                        <Route path="oauth-clients" element={<SsoOAuthClientsPage />} />
+                        <Route path="saml-service-providers" element={<SsoSamlServiceProvidersPage />} />
+                        <Route path="legal-holds" element={<SsoLegalHoldsPage />} />
                     </Route>
 
                     <Route path="reseller-dashboard" element={<ProtectedRoute user={user} isAuthenticated={isAuthenticated} isLoading={isLoading} allowedRoles={['reseller']}><ResellerDashboardPage /></ProtectedRoute>} />
