@@ -186,7 +186,7 @@ const INITIAL_SUBSCRIPTIONS: Subscription[] = [
     suspendedAt: null,
     expiredAt: null,
     lastModifiedAt: '2026-05-01T10:00:00Z',
-    lastModifiedBy: 'm.atefm20@gmail.com'
+    lastModifiedBy: 'demo@example.com'
   },
   {
     id: 'sub-002',
@@ -209,7 +209,7 @@ const INITIAL_SUBSCRIPTIONS: Subscription[] = [
     suspendedAt: null,
     expiredAt: null,
     lastModifiedAt: '2026-05-15T12:00:00Z',
-    lastModifiedBy: 'm.atefm20@gmail.com'
+    lastModifiedBy: 'demo@example.com'
   },
   {
     id: 'sub-003',
@@ -232,13 +232,13 @@ const INITIAL_SUBSCRIPTIONS: Subscription[] = [
     suspendedAt: '2026-05-10T09:00:00Z',
     expiredAt: null,
     lastModifiedAt: '2026-05-10T09:00:00Z',
-    lastModifiedBy: 'm.atefm20@gmail.com'
+    lastModifiedBy: 'demo@example.com'
   },
   {
     id: 'sub-004',
     customerId: 'cust-atef',
     customerName: 'Atef Holdings Ltd',
-    customerEmail: 'm.atefm20@gmail.com',
+    customerEmail: 'demo@example.com',
     packageId: 'pkg-pg-ent',
     packageName: 'Postagate Enterprise Mail',
     product: 'postagate',
@@ -338,7 +338,7 @@ const INITIAL_INVOICES: Invoice[] = [
     invoiceNumber: 'WP-2026-0004',
     customerId: 'cust-atef',
     customerName: 'Atef Holdings Ltd',
-    customerEmail: 'm.atefm20@gmail.com',
+    customerEmail: 'demo@example.com',
     subscriptionId: 'sub-004',
     status: 'unpaid',
     billingMode: 'subscription',
@@ -373,7 +373,7 @@ const INITIAL_AUDITS: AuditLog[] = [
   },
   {
     id: 'aud-002',
-    actorEmail: 'm.atefm20@gmail.com',
+    actorEmail: 'demo@example.com',
     actorRole: 'super_admin',
     action: 'sub.suspended',
     entityType: 'subscription',

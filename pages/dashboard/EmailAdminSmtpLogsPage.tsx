@@ -272,11 +272,11 @@ export const EmailAdminSmtpLogsPage: React.FC = () => {
     // Update: Filtered based on selected domain
     const topActiveUsers = useMemo(() => {
         const data = [
-            { initials: 'DO', name: 'diyaaoda@roaya.co', count: 10, risk: 'low risk' },
-            { initials: 'AY', name: 'a.younis@roaya.co', count: 8, risk: 'low risk' },
-            { initials: 'AH', name: 'a.hossam@roaya.co', count: 8, risk: 'low risk' },
-            { initials: 'OD', name: 'o.diyaa@roaya.co', count: 6, risk: 'low risk' },
-            { initials: 'AE', name: 'a.elbeltagy@roaya.co', count: 3, risk: 'low risk' },
+            { initials: 'U1', name: 'user1@example.com', count: 10, risk: 'low risk' },
+            { initials: 'U2', name: 'user2@example.com', count: 8, risk: 'low risk' },
+            { initials: 'U3', name: 'user3@example.com', count: 8, risk: 'low risk' },
+            { initials: 'U4', name: 'user4@example.com', count: 6, risk: 'low risk' },
+            { initials: 'U5', name: 'user5@example.com', count: 3, risk: 'low risk' },
             { initials: 'JD', name: 'john.doe@alpha-inc.com', count: 5, risk: 'medium' },
             { initials: 'JS', name: 'jane.smith@alpha-inc.com', count: 4, risk: 'low risk' },
         ];
@@ -288,11 +288,11 @@ export const EmailAdminSmtpLogsPage: React.FC = () => {
 
     const internalContributors = useMemo(() => {
         const data = [
-            { initials: 'DO', name: 'diyaaoda@roaya.co', count: 435, risk: 'low risk' },
-            { initials: 'AA', name: 'aali@roaya.co', count: 315, risk: 'low risk' },
-            { initials: 'AH', name: 'a.hossam@roaya.co', count: 309, risk: 'low risk' },
-            { initials: 'AY', name: 'a.younis@roaya.co', count: 307, risk: 'low risk' },
-            { initials: 'OD', name: 'o.diyaa@roaya.co', count: 272, risk: 'low risk' },
+            { initials: 'U1', name: 'user1@example.com', count: 435, risk: 'low risk' },
+            { initials: 'U6', name: 'user6@example.com', count: 315, risk: 'low risk' },
+            { initials: 'U3', name: 'user3@example.com', count: 309, risk: 'low risk' },
+            { initials: 'U2', name: 'user2@example.com', count: 307, risk: 'low risk' },
+            { initials: 'U4', name: 'user4@example.com', count: 272, risk: 'low risk' },
             { initials: 'JD', name: 'john.doe@alpha-inc.com', count: 120, risk: 'low risk' },
             { initials: 'JS', name: 'jane.smith@alpha-inc.com', count: 98, risk: 'low risk' },
         ];
@@ -308,7 +308,7 @@ export const EmailAdminSmtpLogsPage: React.FC = () => {
             { initials: 'CX', name: 'cortex@xdr.paloaltonetworks.com', count: 667, status: 'external' },
             { initials: 'NS', name: 'noreply@site24x7.com', count: 553, status: 'external' },
             { initials: 'JW', name: 'jira@worldposta.atlassian.net', count: 171, status: 'external' },
-            { initials: 'WS', name: 'wp-support@roaya.co', count: 72, status: 'external' },
+            { initials: 'SE', name: 'support@example.com', count: 72, status: 'external' },
             { initials: 'G', name: 'support@google.com', count: 45, status: 'external' },
         ];
         
